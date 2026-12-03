@@ -1,4 +1,4 @@
-from flask import Flask,render_template
+from flask import Flask,render_template,request
 
 app = Flask(__name__)
 
@@ -15,5 +15,14 @@ def about():
 def contact():
     return render_template("contact.html")
 
+
+@app.route("/register", methods=["GET", "POST"])
+def register():
+    if request.method == "POST":
+        username = request.form.get("username")
+        email = request.form.get("email")
+        password = request.form.get("password")
+        return f"Registered {username} ({email})!"
+    return render_template("register.html")
 if __name__ == "__main__":
     app.run(debug=True)
